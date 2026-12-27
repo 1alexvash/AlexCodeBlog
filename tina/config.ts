@@ -3,6 +3,11 @@ import { defineConfig } from "tinacms";
 const branch =
   process.env.HEAD || process.env.VERCEL_GIT_COMMIT_REF || "master";
 
+const toLocalDay = (date: Date) =>
+  [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+    .map((part) => String(part).padStart(2, "0"))
+    .join("-");
+
 const tokenForEveryBranch = "351c04276ed1059a64f12ee7ade4c2fab8e11562";
 
 export default defineConfig({
@@ -118,7 +123,9 @@ export default defineConfig({
             label: "Date",
             required: true,
             ui: {
-              parse: (value: any) => value && value.format("YYYY-MM-DD"),
+              // Tina passes an ISO string here. Format it in local time, so the
+              // saved day is the one picked in the calendar (YYYY-MM-DD).
+              parse: (value: string) => value && toLocalDay(new Date(value)),
             },
           },
           {
