@@ -1,4 +1,5 @@
 import { convertTypesAndGetEdges } from "helpers/getEdgeNodesHelpers";
+import getFirstParagraph from "helpers/getFirstParagraph";
 import { postToDocument, queriesToArrayOfDocuments } from "helpers/tinaHelpers";
 import { PostFromQuery } from "interfaces";
 import { GetStaticPaths, GetStaticProps } from "next";
@@ -13,10 +14,9 @@ import BreadCrumbs from "src/components/Post/BreadCrumbs";
 import LatestPosts from "src/components/Post/LatestPosts";
 import PageProgressWrapper from "src/components/Post/PageProgressWrapper";
 import PostContent from "src/components/Post/PostContent";
+import { client } from "tina/__generated__/client";
+import { PostQuery, PostQueryVariables } from "tina/__generated__/types";
 import { useTina } from "tinacms/dist/react";
-
-import { client } from ".tina/__generated__/client";
-import { PostQuery, PostQueryVariables } from ".tina/__generated__/types";
 
 interface Props {
   data: PostQuery;
@@ -48,8 +48,14 @@ const Post = ({ latestPosts, ...props }: Props) => {
     <>
       <Head>
         <title>{data.post.title}</title>
-        <meta name="description" content={config.siteDescription} />
-        <meta property="og:description" content={config.siteDescription} />
+        <meta
+          name="description"
+          content={getFirstParagraph(config.siteDescription)}
+        />
+        <meta
+          property="og:description"
+          content={getFirstParagraph(config.siteDescription)}
+        />
         <meta property="og:url" content={hostURLLink} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={config.siteTitle} />

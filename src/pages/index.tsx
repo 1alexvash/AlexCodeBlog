@@ -14,14 +14,14 @@ import Posts from "src/components/Posts";
 import Tags, { Tag } from "src/components/Tags";
 import UpcomingPosts from "src/components/UpcomingPosts";
 import useIsomorphicLayoutEffect from "src/components/useIsomorphicLayoutEffect";
-import { useEditState, useTina } from "tinacms/dist/react";
-
-import { convertTypesAndGetEdges } from "../../helpers/getEdgeNodesHelpers";
-import client from ".tina/__generated__/client";
+import client from "tina/__generated__/client";
 import {
   MainConfigQuery,
   MainConfigQueryVariables,
-} from ".tina/__generated__/types";
+} from "tina/__generated__/types";
+import { useEditState, useTina } from "tinacms/dist/react";
+
+import { convertTypesAndGetEdges } from "../../helpers/getEdgeNodesHelpers";
 
 interface Props {
   posts: PostDocumentWithoutBody[];

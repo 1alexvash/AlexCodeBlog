@@ -1,8 +1,8 @@
 import { convertTypesAndGetEdges } from "helpers/getEdgeNodesHelpers";
 import type { NextApiRequest, NextApiResponse } from "next";
+import client from "tina/__generated__/client";
 
 import { PostDocumentWithoutBody } from "../../../interfaces";
-import client from ".tina/__generated__/client";
 
 const sortFuturePosts = (
   futurePosts: PostDocumentWithoutBody[]

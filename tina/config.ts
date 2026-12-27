@@ -118,7 +118,7 @@ export default defineConfig({
             label: "Date",
             required: true,
             ui: {
-              parse: (value) => value && value.format("YYYY-MM-DD"),
+              parse: (value: any) => value && value.format("YYYY-MM-DD"),
             },
           },
           {

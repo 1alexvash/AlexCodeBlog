@@ -3,7 +3,7 @@ import { TinaMarkdown, TinaMarkdownContent } from "tinacms/dist/rich-text";
 interface Props {
   authorName: string;
   authorPosition: string;
-  siteDescription: TinaMarkdownContent | TinaMarkdownContent[];
+  siteDescription: TinaMarkdownContent | TinaMarkdownContent[] | null;
 }
 
 const Intro = ({ authorName, authorPosition, siteDescription }: Props) => (
@@ -25,7 +25,7 @@ const Intro = ({ authorName, authorPosition, siteDescription }: Props) => (
         <div className="intro-text">
           <h1>Hello, I am {authorName}</h1>
           <span style={{ whiteSpace: "break-spaces" }}>
-            <TinaMarkdown content={siteDescription} />
+            <TinaMarkdown content={siteDescription ?? []} />
           </span>
         </div>
       </div>

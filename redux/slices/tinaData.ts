@@ -1,13 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-import { MainConfigQuery } from "./../../.tina/__generated__/types";
+import { MainConfigQuery } from "./../../tina/__generated__/types";
 
 const initialState: MainConfigQuery = {
   mainConfig: {
     __typename: "MainConfig", // <-- add this line
     siteTitle: "",
     id: "",
-    siteDescription: "",
+    siteDescription: { type: "root", children: [] },
     ogSiteTitle: "",
     authorName: "",
     authorPosition: "",
@@ -17,6 +17,7 @@ const initialState: MainConfigQuery = {
     _sys: {
       filename: "",
       basename: "",
+      hasReferences: null,
       breadcrumbs: [],
       path: "",
       relativePath: "",

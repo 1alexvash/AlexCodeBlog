@@ -1,4 +1,4 @@
-// .tina/config.ts
+// tina/config.ts
 import { defineConfig } from "tinacms";
 var branch = process.env.HEAD || process.env.VERCEL_GIT_COMMIT_REF || "master";
 var tokenForEveryBranch = "351c04276ed1059a64f12ee7ade4c2fab8e11562";

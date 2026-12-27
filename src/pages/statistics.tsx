@@ -6,15 +6,15 @@ import Footer from "src/components/Footer";
 import Header from "src/components/Header";
 import Intro from "src/components/Intro";
 import StatisticPage from "src/components/Statistics";
+import client from "tina/__generated__/client";
+import {
+  MainConfigQuery,
+  MainConfigQueryVariables,
+} from "tina/__generated__/types";
 import { useTina } from "tinacms/dist/react";
 
 import { convertTypesAndGetEdges } from "../../helpers/getEdgeNodesHelpers";
 import { postsPerRequestThreshold } from "./index";
-import client from ".tina/__generated__/client";
-import {
-  MainConfigQuery,
-  MainConfigQueryVariables,
-} from ".tina/__generated__/types";
 
 interface Props {
   posts: PostDocumentWithoutBody[];

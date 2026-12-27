@@ -11,12 +11,15 @@
     "start": "tinacms build && next start",
     "lint": "next lint --fix"
   },
+  "resolutions": {
+    "@types/d3-dispatch": "3.0.6"
+  },
   "dependencies": {
     "@emotion/react": "^11.10.6",
     "@emotion/styled": "^11.10.6",
     "@mui/material": "^5.11.10",
     "@reduxjs/toolkit": "^1.8.5",
-    "@tinacms/cli": "^1.10.1",
+    "@tinacms/cli": "^4.0.7",
     "@types/react-syntax-highlighter": "^15.5.6",
     "gray-matter": "^4.0.3",
     "next": "^13.4.12",
@@ -26,7 +29,7 @@
     "react-redux": "^8.0.2",
     "react-syntax-highlighter": "^15.5.0",
     "sass": "^1.56.2",
-    "tinacms": "^2.8.1"
+    "tinacms": "^3.15.4"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

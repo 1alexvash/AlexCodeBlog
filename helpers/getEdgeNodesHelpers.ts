@@ -1,14 +1,14 @@
 import { PostDocumentWithoutBody } from "interfaces";
+import {
+  PostsWithoutBodyQuery,
+  PostsWithoutBodyQueryVariables,
+} from "tina/__generated__/types";
 
 import { pageNamesList } from "../src/components/Header";
 import {
   PostsFromQueryWithoutBody,
   postsQueryToPostsWithoutBody,
 } from "./tinaHelpers";
-import {
-  PostsWithoutBodyQuery,
-  PostsWithoutBodyQueryVariables,
-} from ".tina/__generated__/types";
 
 type postWithoutBodyData = {
   data: PostsWithoutBodyQuery;
